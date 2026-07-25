@@ -9,10 +9,10 @@ local FavorMailCleaner = {
     currentWorkingMail = nil,
     pendingDelete     = {},
     antiKick          = 0,
-    mailRetryCount    = 0,   -- retries for the current mail in ProcessNextMail
+    mailRetryCount    = 0,
 }
 local ANTI_KICK_MAX = 40
-local MAIL_RETRY_MAX = 8     -- max retries per mail before skipping
+local MAIL_RETRY_MAX = 8
 
 local FAVOR_NPCS = {
     "Lady Arabelle Davaux",
@@ -152,7 +152,6 @@ local function OnMailRemoved(_, mailId)
     end
 end
 
--- Guard against firing from EVENT_MAIL_OPEN_MAILBOX and EVENT_OPEN_MAILBOX
 local function OnMailboxOpened()
     if not FavorMailCleaner.enabled then return end
     if FavorMailCleaner.isScanning then return end
@@ -191,8 +190,6 @@ local function OnAddOnLoaded(_, addonName)
 
     SLASH_COMMANDS["/fmc"] = SlashHandler
 
-    -- EVENT_MAIL_OPEN_MAILBOX fires when mailbox scene loads
-    -- listen to EVENT_OPEN_MAILBOX as fallback
     EVENT_MANAGER:RegisterForEvent("FMC_Mailbox", EVENT_MAIL_OPEN_MAILBOX, OnMailboxOpened)
     EVENT_MANAGER:RegisterForEvent("FMC_MailboxOpen", EVENT_OPEN_MAILBOX, OnMailboxOpened)
     EVENT_MANAGER:RegisterForEvent("FMC_MailboxClose", EVENT_CLOSE_MAILBOX, OnMailboxClosed)
