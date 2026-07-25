@@ -1,0 +1,7 @@
+## Title: Favor Mail Cleaner
+## Description: Auto-deletes favor-completion system mails when opening the mailbox.
+## Author: Xpherion
+## Version: 1.0.0
+## APIVersion: 101050
+
+FavorMailCleaner.lua
