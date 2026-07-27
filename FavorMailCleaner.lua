@@ -60,7 +60,6 @@ local function ProcessNextMail()
     if readOk and isReady then
         FavorMailCleaner.antiKick = FavorMailCleaner.antiKick + 1
         FavorMailCleaner.mailRetryCount = 0
-        d("[FavorMailCleaner] Mail already readable — deleting.")
         pcall(DeleteMail, mailId)
         return
     end
@@ -128,7 +127,6 @@ local function OnMailReadable(_, mailId)
     if AreId64sEqual(pending[1], mailId) then
         FavorMailCleaner.antiKick = FavorMailCleaner.antiKick + 1
         FavorMailCleaner.mailRetryCount = 0
-        d("[FavorMailCleaner] Mail readable — deleting.")
         -- Defer DeleteMail to next frame to avoid race condition
         zo_callLater(function() pcall(DeleteMail, mailId) end, 1)
     end
